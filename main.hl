@@ -1,8 +1,10 @@
-Example: ui.View {
-    input: ui.TextField
-    show: ui.Button
-    clear: ui.Button
-    preview: ui.Label
+import ui
+
+Example: View {
+    input: TextField
+    show: Button
+    clear: Button
+    preview: Label
 }
 
 Example {
@@ -10,17 +12,19 @@ Example {
         input.placeholder = "Enter text"
         input.place.center(280, 40, -52)
         show.set_text("Show")
+        show.on_tap(show_preview)
         show.place.frame(20, 72, 134, 40)
         clear.set_text("Clear")
+        clear.on_tap(clear_input)
         clear.place.frame(166, 72, 134, 40)
         preview.place.center(280, 40, 56)
     }
 
-    show_tapped {
+    show_preview {
         preview.set_text(input.text.clone())
     }
 
-    clear_tapped {
+    clear_input {
         input.clear()
         preview.set_text("")
     }
