@@ -1,0 +1,10 @@
+test show_and_clear_text {
+    scene = ui.new_test<Example>("show_and_clear_text", 320, 176, 1)?
+    ui.select_view(scene.root, "input")
+    scene.type_text("Hello")
+    scene.inject_touches("80 90 b\n80 90 e")?
+    expect(scene.root.preview.title == "Hello")
+    scene.inject_touches("230 90 b\n230 90 e")?
+    expect(scene.root.input.text.is_empty)
+    expect(scene.root.preview.title.is_empty)
+}

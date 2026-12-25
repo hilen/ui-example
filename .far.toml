@@ -1,0 +1,12 @@
+also = [
+    "../gpu",
+    "../hilen",
+    "../libs/clipboard",
+    "../libs/gm",
+    "../libs/images",
+    "../libs/markdown",
+    "../libs/syntax",
+    "../libs/typeset",
+    "../libs/video",
+    "../ui",
+]

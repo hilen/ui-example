@@ -1,0 +1,31 @@
+Example: ui.View {
+    input: ui.TextField
+    show: ui.Button
+    clear: ui.Button
+    preview: ui.Label
+}
+
+Example {
+    setup {
+        input.placeholder = "Enter text"
+        input.place.center(280, 40, -52)
+        show.set_text("Show")
+        show.place.frame(20, 72, 134, 40)
+        clear.set_text("Clear")
+        clear.place.frame(166, 72, 134, 40)
+        preview.place.center(280, 40, 56)
+    }
+
+    show_tapped {
+        preview.set_text(input.text.clone())
+    }
+
+    clear_tapped {
+        input.clear()
+        preview.set_text("")
+    }
+}
+
+main {
+    ui.run<Example>("UI Example", 800, 800, 0)?
+}
